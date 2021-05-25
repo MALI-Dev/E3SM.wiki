@@ -10,7 +10,7 @@ The MPAS-Albany Land Ice (MALI) ice sheet model is 3d higher-order ice sheet mod
 * TODO: Decide if we will use forks or all push to the same repo.
 * Branches for new features should always be made off of `develop`.  Similarly, new Pull Requests should be made to `develop`.  This will be the default when you open a PR.
 * Name your branch `$user/mali/$feature` where `$user` is your Github username and `$feature` is a short phrase describing your feature.  This naming convention is required by E3SM, and we have to follow it our fork of E3SM to ensure uniformity when we merge MALI developments back to the primary E3SM repo.
-* Do your development.  Development done in this repository should only touch the `components/mpas-albany-landice` directory within the repository.  If you find you need to modify other files, your branch needs to be coordinated with E3SM development and a Pull Request to the primary E3SM repo is likely the more appropriate workflow.
+* **Important:** When doing your MALI development, your code changes should only touch the `components/mpas-albany-landice` directory.  If you find you need to modify other files, your branch needs to be coordinated with E3SM development and a Pull Request to the primary E3SM repo is likely the more appropriate workflow.
 
 # Automated Testing System #
 [Configuration Of Model for Prediction Across Scales Setups (COMPASS)](https://github.com/MPAS-Dev/compass/) is an automated system to set up test cases for MALI and MPAS-Ocean.  COMPASS is currently undergoing a transition to conda package.  Detailed instructions are available [here](https://mpas-dev.github.io/compass/latest/).
