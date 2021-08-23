@@ -40,4 +40,5 @@ Note: For integrating a branch, it is best to run the test on a test merge of yo
 2. Set up the testing version of the integration suite.  This follows step 2 in the previous section, but the working directory changes and you include an additional argument to the path of the baseline result that was run in the previous section, e.g.: `compass suite -c landice -t full_integration -b /lustre/scratch4/turquoise/mhoffman/COMPASS_REGRESSION/BASELINE -s -m badger -w /lustre/scratch4/turquoise/mhoffman/COMPASS_REGRESSION/TESTING`
 3. Open an interactive compute node, as above.
 4. Load the compass env and MALI env (if needed), as above.
-5. Run the test suite, as above.
+5. Run the test suite, as above.  Note that the test results report now includes a "baseline comparison" line that looks for answer changes relative to the baseline.
+If all tests pass, the branch is clear to be merged.  If any failures come up, they should be resolved before merging.
