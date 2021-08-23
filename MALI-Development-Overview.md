@@ -32,7 +32,7 @@ Note: Eventually we will have maintained baselines on each machine you could use
 3. Open an interactive compute node: `salloc -N 1 -q interactive -t 01:00:00`
 4. Make sure you are in the directory where the test suite was set up, e.g.: `cd /lustre/scratch4/turquoise/mhoffman/COMPASS_REGRESSION/BASELINE`
 4. On the interactive compute node: Load the compass env using the symlink COMPASS created in the test suite directory: `source load_compass_env.sh`.  Also load any MALI compile script that is needed for dynamic linking.  In theory this should not be necessary, but the build on Badger currently requires this: `source /users/mhoffman/setup_badger_mods.2021-03-09.sh`.
-5. Run the test suite: `compass run`  Information will be printed to the screen about each test.  The entire test suite currently takes about 30 min on Badger.  I think there is a lot of unnecessary and slow I/O that could be improved to reduce that number significantly.
+5. Run the test suite: `compass run`  Information will be printed to the screen about each test.  The entire test suite currently takes about 18 min on Badger.  I think there is a lot of unnecessary and slow I/O that could be improved to reduce that number significantly.
 
 ### Running the test suite on your branch ###
 Note: For integrating a branch, it is best to run the test on a test merge of your branch into`MALI-Dev/develop`.  For initial testing, you can run on the head of your branch.
