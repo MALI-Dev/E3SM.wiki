@@ -18,7 +18,7 @@ The MPAS-Albany Land Ice (MALI) ice sheet model is 3d higher-order ice sheet mod
 [Configuration Of Model for Prediction Across Scales Setups (COMPASS)](https://github.com/MPAS-Dev/compass/) is an automated system to set up test cases for MALI and MPAS-Ocean.  COMPASS is currently undergoing a transition to conda package.  Detailed instructions are available [here](https://mpas-dev.github.io/compass/latest/).  Nightly testing of MALI is performed on Cori three times per week.  The test suite should also be run manually before merging any PRs to `develop`.  Instructions for this will be added here once the COMPASS workflow has stabilized.
 
 ## Testing MALI with COMPASS ##
-### If you need to update COMPASS ###
+### Setting up or updating COMPASS ###
 Note: Eventually we will do day to day testing using a COMPASS release, but for now we use the head of the COMPASS development branch.  Using a compass release would replace these steps.  See [COMPASS Quick Start for Developers](https://mpas-dev.github.io/compass/latest/developers_guide/quick_start.html#) for details of developing with COMPASS.  For MALI we currently use the option for "only the compass environment", because we use our own pre-compiled dependency libraries for MPAS, but eventually we could use the standard COMPASS env approach that loads or compiles things like PIO for you.
 1. Clone COMPASS if you haven't already: `git@github.com:MPAS-Dev/compass.git`
 2. Update COMPASS repo if you haven't already (from within COMPASS dir): `git fetch --all; git checkout origin/master`  Note: If you are performing development of COMPASS itself, you would obviously check out your branch.  
