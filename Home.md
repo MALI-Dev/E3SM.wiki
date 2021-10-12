@@ -4,3 +4,4 @@ This Wiki contains some basic quick reference information on MALI development an
 
 Available information:
 * [[MALI Development Overview]]
+* [[MALI Code Integrator's Guide]]
