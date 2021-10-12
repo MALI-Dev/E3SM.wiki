@@ -6,13 +6,19 @@ The MPAS-Albany Land Ice (MALI) ice sheet model is 3d higher-order ice sheet mod
 * Directions for how to compile on machines currently supported can be found within the [COMPASS documentation](https://mpas-dev.github.io/compass/legacy/). 
 * Prior to May 2021, MALI lived with the [MPAS-Dev/MPAS-Model](https://github.com/MPAS-Dev/MPAS-Model/pulls) repository.  Old Pull Requests can be found there by using the `Land Ice` PR label.
 
-# Development Workflow #
+# Development Workflow and Opening a Pull Request#
 * The primary branch used for collecting features branches in `MALI-Dev/E3SM` is `develop`.  The MALI team will do our development here and then periodically update MALI in E3SM by opening Pull Requests for merging `MALI-Dev/E3SM` back into `master` on `E3SM-Project/E3SM`.
 * MALI development team members can push branches directly to the `MALI-Dev/E3SM` repository.  You can also choose to work in a fork if you prefer.  (Note that forks of this repo are also forks of `E3SM-Project/E3SM`.)
-* Branches for new features should always be made off of `develop`.  Similarly, new Pull Requests should be made to `develop`.  This will be the default when you open a PR.
+* Branches for new features should always be made off of `develop`.  
 * Name your branch `$user/mali/$feature` where `$user` is your Github username and `$feature` is a short phrase describing your feature.  Example: `matthewhoffman/mali/hydro_channel_CFL`.  This naming convention is required by E3SM, and we have to follow it in our fork of E3SM to ensure uniformity when we merge MALI developments back to the primary E3SM repo.
 * **Important:** When doing your MALI development, your code changes should only touch the `components/mpas-albany-landice` directory.  If you find you need to modify other files, your branch needs to be coordinated with E3SM development and a Pull Request to the primary E3SM repo is likely the more appropriate workflow.
-* After opening a PR assign a reviewer and tags as appropriate.
+* When you work is done or ready for discussion open a new Pull Request with the green button in the upper right here: https://github.com/MALI-Dev/E3SM/pulls.  Make sure you set the following:
+  * Base Repository: `MALI-Dev/E3SM`  (Note: depending on how you cloned your local repository, this may default to the `E3SM-Project/E3SM` version of the repo, which is not what you want!)
+  * Base Branch: `develop`
+  * Head Repository: If you are working in a fork, it's your fork.  If you are working in the shared repository then it's `MALI-Dev/E3SM`.
+  * Compare: your branch name 
+* After opening a PR assign a reviewer and tags as appropriate.  If your branch is not ready for review, but you want to open the Pull Request to facilitate discussion, add the "in progress" label.  
+* The reviewer should get a notification that the PR is awaiting review, but it is best to touch base with them via Slack, email, etc., about it.  However try to keep most discussion of the PR itself to the PR page comments to save them for future reference.
 
 # COMPASS Automated Testing System #
 [Configuration Of Model for Prediction Across Scales Setups (COMPASS)](https://github.com/MPAS-Dev/compass/) is an automated system to set up test cases for MALI and MPAS-Ocean.  COMPASS is currently undergoing a transition to conda package.  Detailed instructions are available [here](https://mpas-dev.github.io/compass/latest/).  Nightly testing of MALI is performed on Cori three times per week.  The test suite should also be run manually before merging any PRs to `develop`.  Instructions for this will be added here once the COMPASS workflow has stabilized.
