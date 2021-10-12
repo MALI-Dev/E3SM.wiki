@@ -1,0 +1,27 @@
+This page documents the workflow for a code integrator to merge pull requests.
+
+# Code review guidelines
+* When a PR is ready for review, a reviewer or multiple reviewers should be assigned, and the 'in progress' label should be removed if it had been applied.
+* The author should run the COMPASS integration suite on their branch before requesting a review or request help in running COMPASS.
+* Ideally each PR is reviewed by at least one person other than the author.
+* Often the reviewer will also be the integrator, but that is not necessary.  If needed, the author can be the integrator on a small team like this.  If so, there should still be an independent reviewer.
+* The integrator will also run the COMPASS integration suite on the merge of the branch to `develop`, which can potentially catch conflict issues that did not come up from testing the head of the branch.
+* Code review should check for (this list needs to be elaborated upon):
+  * feature functionality
+  * that existing functionality does not break
+  * readability
+  * code following existing MALI conventions (which we need to summarize somewhere)
+  * ideally a new COMPASS test is introduced for new features (not currently enforced but should be)
+
+# Code integration process
+1. Establish a COMPASS baseline using `MALI-Dev/E3SM/develop` if one is not already generated.  See https://github.com/MALI-Dev/E3SM/wiki/MALI-Development-Overview for details.  Note it is possible there are test failures on the baseline, though ideally this should not be the case.  Use your judgment if those need to be resolved before code integration can occur.
+2. In the repo where you will do the merging and testing, check out a local `develop` branch and reset it to the current version on MALI-Dev (here assuming `git@github.com:MALI-Dev/E3SM.git` remote is named `MALI-Dev`:  
+  * If you don't have a develop branch already: `git checkout -b develop`.  If you already have a develop branch: `git checkout develop`.
+  * `git fetch MALI-Dev`
+  * `git reset --hard MALI-Dev/develop`
+3. Merge the branch from the PR into your freshly updated `develop` branch: `git merge remote/branchname`  The subject of the merge commit should follow this format: `Merge branch 'AUTHOR/mali/BRANCHNAME' into develop`, e.g. `Merge branch 'trhille/mali/restore_thickness_after_advection' into develop`.  This follows the convention that E3SM uses and will avoid trouble with later merges to the main E3SM repo.  Copy the text from the PR description into the body of the commit message.  It's ok to also leave the the auto generated commit summary at the bottom of the commit message template.
+4. Check `git logg` (alias for `git log --graph --oneline --decorate --author-date-order`) that the merge commit brings the PR branch into `develop` correctly.
+5. Run the COMPASS integration suite on your local updated version of `develop`, running against the previous version of `develop` as a baseline.  See https://github.com/MALI-Dev/E3SM/wiki/MALI-Development-Overview for details.  Be sure both the baseline and the test were done with an executable compiled with `DEBUG=true`.
+6. If all tests pass, the PR is ready to complete.  If any tests fail, it may either be expected or unexpected failures.  If the failures are expected, review them carefully and then if they make sense, you can deem them "blessed".  In that case future COMPASS tests will need to use this new test output as the baseline.  If failures are unexpected, work with the PR author to resolve the problem.  If any changes are needed to the branch, then the test merge should be discarded and the whole code integration process will need to be started over after the PR is updated.  
+7. To complete the merge, push your updated `develop` branch to `MALI-Dev`: `git push MALI-Dev develop`.  Check the github webpage for the PR.  It should show a purple "Merged" badge at the top.  Congratulations - the PR integration is complete!
+8. (Note: it is possible to do this entire workflow on a detached head instead of actually creating a local `develop` branch.  If you know what you are doing and feel more comfortable with that workflow, that's fine.)
