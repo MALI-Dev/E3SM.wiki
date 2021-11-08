@@ -28,3 +28,37 @@ This page documents the workflow for a code integrator to merge pull requests.
 **Notes**
 * It is possible to do this entire workflow on a detached head instead of actually creating a local `develop` branch.  If you know what you are doing and feel more comfortable with that workflow, that's fine.
 * The GitHub website user interface includes the ability to auto-merge pull requests via a green button.  We have chosen to **never** use this for the `MALI-Dev/E3SM` repository because it does not allow enough control of the result.  By merging on the command line you have more control over the merge commit message and you can review the merge history locally for errors before pushing it and making it "final".  The practice of not using the green merge button follows that of E3SM-Project and MPAS-Dev.
+
+
+# Merging upstream changes from E3SM-Project/E3SM into MALI development branch
+We periodically want to merge changes that have happened in the primary E3SM repo (`master` branch i `E3SM-Project/E3SM`) into MALI's development branch (`develop`) in this repo. Examples may be changes to MPAS Framework, changes to E3SM build environment, or changes in compsets or other components that MALI interacts with in the coupled model.  Ideally, we will only do this once every few months to avoid extra work, but in can happen at any time it is needed.
+
+The process is:
+1. Ensure you have remotes to your repository for both `E3SM-Project/E3SM` and `MALI-Dev/E3SM`, e.g.:
+```
+$ git remote -v
+E3SM-Project	git@github.com:E3SM-Project/E3SM.git (fetch)
+E3SM-Project	git@github.com:E3SM-Project/E3SM.git (push)
+MALI-Dev	git@github.com:MALI-Dev/E3SM.git (fetch)
+MALI-Dev	git@github.com:MALI-Dev/E3SM.git (push)
+```
+2. Fetch your remotes: `git fetch --all -p`
+3. Check out a local version of our development branch.  
+If local `develop` doesn't already exist:  `git checkout -b develop MALI-Dev/develop`
+If you already have a local `develop` branch, either delete it first or instead check it out and reset it to the remote version: `git checkout develop; git reset --hard MALI-Dev/develop`
+4. Merge `E3SM-Project/master` into your local `develop` branch: `git merge E3SM-Project/master`  Follow the commit subject line example below, and add a brief justification for why you are doing the merge:
+```
+    Merge branch 'E3SM-Project/master' into develop
+
+    Get updated machine files for E3SM available in MALI development branch.
+```
+5. Confirm the merge looks correct.  You can use the command `git logg --merges` and confirm that the first parent (previous commit on the left side) is `MALI-Dev/develop` and the second-parent (previous commit on the right side) is `E3SM-Project/master`.  For example:
+```
+*   d6309858d9 (HEAD -> develop) Merge branch 'E3SM-Project/master' into develop
+|\
+| * 417b03f684 (E3SM-Project/master) Merge branch 'sbrus89/ocn/improve-harmonic-analysis-options' (PR #4586)
+| * ... bunch more commits here.
+* | 0f8ff9ef09 (MALI-Dev/develop, MALI-Dev/HEAD) Merge branch 'matthewhoffman/mali/damage_advection' into develop
+```
+6. Test the merge following standard COMPASS testing procedure.
+7. Push the updated version of `develop` to `MALI-Dev`: `git push MALI-Dev develop`
