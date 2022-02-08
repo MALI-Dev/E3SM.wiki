@@ -61,4 +61,4 @@ If you already have a local `develop` branch, either delete it first or instead 
 * | 0f8ff9ef09 (MALI-Dev/develop, MALI-Dev/HEAD) Merge branch 'matthewhoffman/mali/damage_advection' into develop
 ```
 6. Test the merge following standard COMPASS testing procedure.
-7. Push the updated version of `develop` to `MALI-Dev`: `git push MALI-Dev develop`
+7. Push the updated version of `develop` to `MALI-Dev`, i.e.: `git push MALI-Dev develop`
