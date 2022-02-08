@@ -31,7 +31,7 @@ This page documents the workflow for a code integrator to merge pull requests.
 
 
 # Merging upstream changes from E3SM-Project/E3SM into MALI development branch
-We periodically want to merge changes that have happened in the primary E3SM repo (`master` branch i `E3SM-Project/E3SM`) into MALI's development branch (`develop`) in this repo. Examples may be changes to MPAS Framework, changes to E3SM build environment, or changes in compsets or other components that MALI interacts with in the coupled model.  Ideally, we will only do this once every few months to avoid extra work, but in can happen at any time it is needed.
+We periodically want to merge changes that have happened in the primary E3SM repo (`master` branch in `E3SM-Project/E3SM`) into MALI's development branch (`develop`) in this repo. Examples may be changes to MPAS Framework, changes to E3SM build environment, or changes in compsets or other components that MALI interacts with in the coupled model.  Ideally, we will only do this once every few months to avoid extra work, but in can happen at any time it is needed.
 
 The process is:
 1. Ensure you have remotes to your repository for both `E3SM-Project/E3SM` and `MALI-Dev/E3SM`, e.g.:
