@@ -46,12 +46,16 @@ MALI-Dev	git@github.com:MALI-Dev/E3SM.git (push)
 3. Check out a local version of our development branch.  
 If local `develop` doesn't already exist:  `git checkout -b develop MALI-Dev/develop`
 If you already have a local `develop` branch, either delete it first or instead check it out and reset it to the remote version: `git checkout develop; git reset --hard MALI-Dev/develop`
-4. Merge `E3SM-Project/master` into your local `develop` branch: `git merge E3SM-Project/master`  Follow the commit subject line example below, and add a brief justification for why you are doing the merge:
+4. Merge `E3SM-Project/master` into your local `develop` branch: `git merge --no-ff E3SM-Project/master`.
+Follow the commit subject line example below, and add a brief justification for why you are doing the merge:
 ```
     Merge branch 'E3SM-Project/master' into develop
 
     Get updated machine files for E3SM available in MALI development branch.
 ```
+Note: The `--no-ff` flag ensures that the merge is committed, even when it could be resolved as a fast-forward. Instead of using `--no-ff`, you can add this to your .gitconfig file:
+`[merge]`
+         `ff = false`
 5. Confirm the merge looks correct.  You can use the command `git logg --merges` and confirm that the first parent (previous commit on the left side) is `MALI-Dev/develop` and the second-parent (previous commit on the right side) is `E3SM-Project/master`.  For example:
 ```
 *   d6309858d9 (HEAD -> develop) Merge branch 'E3SM-Project/master' into develop
