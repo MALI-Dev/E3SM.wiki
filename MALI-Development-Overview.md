@@ -6,7 +6,7 @@ The MPAS-Albany Land Ice (MALI) ice sheet model is 3d higher-order ice sheet mod
 * Directions for how to compile on machines currently supported can be found within the [COMPASS documentation](https://mpas-dev.github.io/compass/legacy/). 
 * Prior to May 2021, MALI lived with the [MPAS-Dev/MPAS-Model](https://github.com/MPAS-Dev/MPAS-Model/pulls) repository.  Old Pull Requests can be found there by using the `Land Ice` PR label.
 
-# Development Workflow and Opening a Pull Request#
+# Development Workflow and Opening a Pull Request #
 * The primary branch used for collecting features branches in `MALI-Dev/E3SM` is `develop`.  The MALI team will do our development here and then periodically update MALI in E3SM by opening Pull Requests for merging `MALI-Dev/E3SM` back into `master` on `E3SM-Project/E3SM`.
 * MALI development team members can push branches directly to the `MALI-Dev/E3SM` repository.  You can also choose to work in a fork if you prefer.  (Note that forks of this repo are also forks of `E3SM-Project/E3SM`.)
 * Branches for new features should always be made off of `develop`.  
