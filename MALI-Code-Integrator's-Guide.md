@@ -54,8 +54,10 @@ Follow the commit subject line example below, and add a brief justification for 
     Get updated machine files for E3SM available in MALI development branch.
 ```
 Note: The `--no-ff` flag ensures that the merge is committed, even when it could be resolved as a fast-forward. Instead of using `--no-ff`, you can add this to your .gitconfig file:
-`[merge]`
-         `ff = false`
+```
+[merge]
+         ff = false
+```
 5. Confirm the merge looks correct.  You can use the command `git logg --merges` and confirm that the first parent (previous commit on the left side) is `MALI-Dev/develop` and the second-parent (previous commit on the right side) is `E3SM-Project/master`.  For example:
 ```
 *   d6309858d9 (HEAD -> develop) Merge branch 'E3SM-Project/master' into develop
