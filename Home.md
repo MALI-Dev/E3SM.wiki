@@ -6,3 +6,4 @@ Available information:
 * [[Compiling MALI]]
 * [[MALI Development Overview]]
 * [[MALI Code Integrator's Guide]]
+* [[Using Spack to build Albany and MALI dependencies on unsupported machines]]
