@@ -1,4 +1,5 @@
-NOTES IN PROGRESS
+On E3SM-supported machines (Cori, Perlmutter, Anvil, Chrysalis, Compy, and Chicoma), MALI dependencies are maintained in the compass python package, and instructions for compiling MALI on those machines are described on a [separate page](Cori, Perlmutter, Anvil, Chrysalis, Compy, and Chicoma).  **Running MALI on other machines is not supported, but this page describes instructions and advice for how users of other machines can try to compile and run MALI on their own.**
+
 
 develop branch
 https://github.com/E3SM-Project/spack
