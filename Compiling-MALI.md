@@ -28,5 +28,5 @@ MALI dependencies are handled by the `compass` package as described above, but a
 MALI has the following dependencies:
 * [Albany](https://github.com/sandialabs/Albany): Albany is a multiphysics code that includes a thermomechanically-coupled 3d first-order ice-flow velocity solver.   Generally speaking, MALI requires Albany velocity solver.  (It is possible to run with MALI without Albany with a shallow-ice approximation velocity solver, but this is primarily used for testing and is not scientifically supported.)  
 * [SCORPIO](https://e3sm.org/scorpio-parallel-io-library/): SCORPIO is a parallel I/O interface library required for 
-* [NetCDF](https://www.unidata.ucar.edu/software/netcdf/)/[Parallel-NetCDF](https://parallel-netcdf.github.io/): low-level I/O libraries used by SCORPIO.  One or both are required; Patallel-NetCDF is required for parallel I/O.
+* [NetCDF](https://www.unidata.ucar.edu/software/netcdf/)/[Parallel-NetCDF](https://parallel-netcdf.github.io/): low-level I/O libraries used by SCORPIO.  One or both are required; Parallel-NetCDF is required for parallel I/O.
 
