@@ -21,15 +21,19 @@ Information about setting up and running spack to compile Albany can be found he
 
 ### Building Albany using spack
 
-`spack --insecure install --dirty --keep-stage albany%gcc@8.3.0+mpas ^openmpi@3.1.4 %gcc@8.3.0`
+```
+spack --insecure install --dirty --keep-stage albany%gcc@8.3.0+mpas ^openmpi@3.1.4 %gcc@8.3.0
+```
 
 <to be added: explanation of the above compilers, versions, variants, etc.>
 
 Note that the Albany build will include NetCDF and Parallel-NetCDF, so those libraries do not need to built in a separate step
 
-### Building PIO using spack
+### Building SCORPIO using spack
 
-`spack install parallelio@2_5_2 %gcc@8.3.0 ^openmpi@3.1.4%gcc@8.3.0 this step installed parallelio`
+```
+spack install scorpio@1.4.1+pnetcdf~timing+internal-timing~tools+malloc  %gcc@8.3.0 ^openmpi@3.1.4%gcc@8.3.0
+```
 
 ### Using the compiled spack libraries for compiling MALI
 Once the MALI dependencies have been compiled once using spack, they can be use for compiling MALI indefinitely, and only need to be rebuilt if the user has a need for a newer version of Albany or other dependencies.  However, the spack-built libraries need to be made accessible to your environment before compiling MALI.  They also need to be accessible to the environment for running MALI, because by default everything will be built with dynamic (runtime) linking.
