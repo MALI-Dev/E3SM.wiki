@@ -180,3 +180,57 @@ If you added system modules in the `build.sh`, you will probably also want to lo
 Note that `MPAS_EXTERNAL_LIBS` is a list of libraries and paths for the Albany installation and its own dependencies (e.g. Trilinos).  This environment variable should be set to the contents of the file `export_albany.in` that is generated in Albany's installation directory.  It may also be necessary to add `-lmpi_cxx` and either `-lstdc++` (for most machines) or `-lc++` (for OSX) to the list.
 
 Once you have edited and sourced your activation script, you can proceed to build MALI following the [standard instructions](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  Remember to include `source load_mali_env.sh` in batch jobs run on compute nodes.
+
+## Notes for building on Mac OSX
+There are a few idiosyncrasies of Macs and OSX that require modification of the above directions for Macs.  These instructions worked for a 2022 MacBook Pro with M1 Max chip running Monterey (12.6.3) with a clean bash terminal that had `.bashrc` disabled.  There are other approaches one could take than outlined here (e.g. having spack build compilers), but this appeared to the simplest approach.
+
+### Install Xcode
+See instructions here: https://spack.readthedocs.io/en/latest/getting_started.html#mixed-toolchains
+
+### Obtain Fortran compiler
+Macs ship with a C and C++ compiler, `apple-clang`, located at `/usr/bin`.  However, a Fortran compiler is not included.  
+The easiest way to obtain a Fortran compiler is to install pre-built gfortran binaries from https://github.com/fxcoudert/gfortran-for-macOS/releases as described in step 4 of https://spack.readthedocs.io/en/latest/getting_started.html#mixed-toolchains
+
+### Adjust `env.yaml` for Mac
+
+The `env.yaml` below is customized for Mac.  Differences are:
+* It uses `apple-clang` instead of `gcc` and includes specification of the gfortran compilers installed in the previous step as part of the `apple-clang` compiler specification (a "mixed toolchain" as described at the link in the previous section).  Note you should doublecheck the path and version of clang on your system, and you need to make sure the path to the gfortran you installed in the previous step is correct.  To get clang to work, it was necessary to remove `gcc` from the `specs` list.  **TODO: determine if/how to specify clang in specs list**
+* `build_jobs: 1`: There is a poorly understood situation where spack's usage of clang results in permission errors like `make: /Users/mhoffman/software/spack/develop/lib/spack/env/clang/clang: Permission denied` whenever clang is invoked.  The most information that could be found about it is here: https://github.com/spack/spack/issues/21492  The easiest solution appears to be forcing spack to perform serial builds.  This will of course slow the process down quite a bit, but may be tolerable for a one-off installation that can happen in the background for hours.  Solution 3 listed in [this comment](https://github.com/spack/spack/issues/21492#issuecomment-856153660) looked better, but it did not seem to be compatible with concretization.  For that to work, gmake would have to be installed first with a serial build, but when concretization is used, you cannot install packages in separate steps.  I attempted to build gmake serially in a separate spack environment first, and that seemed to partially work - the build avoided the permission error for the first few packages, but then it returned.  So I just fell back to using `build_jobs: 1` as an easier solution.  More investigation may find a workable solution that allows parallel build.
+* operating_system and target are updated for Macs
+
+
+``` yaml
+spack:
+  specs:
+  - openmpi
+  - hdf5
+  - netcdf-c
+  - netcdf-fortran
+  - parallel-netcdf
+  - scorpio@1.3.2+pnetcdf~timing+internal-timing~tools+malloc
+  - albany@develop+mpas
+
+  concretizer:
+    unify: true
+  packages:
+    all:
+      compiler: [apple-clang@14.0.0]
+
+  config:
+    build_jobs: 1
+    install_missing_compilers: false
+  compilers:
+  - compiler:
+      spec: apple-clang@14.0.0
+      paths:
+        cc: /usr/bin/gcc
+        cxx: /usr/bin/g++
+        f77: /usr/local/bin/gfortran
+        fc: /usr/local/bin/gfortran
+      flags: {}
+      operating_system: monterey
+      target: aarch64
+      modules: []
+      environment: {}
+      extra_rpaths: []
+```
