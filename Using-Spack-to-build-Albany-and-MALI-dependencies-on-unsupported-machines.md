@@ -182,6 +182,8 @@ Note that `MPAS_EXTERNAL_LIBS` is a list of libraries and paths for the Albany i
 Once you have edited and sourced your activation script, you can proceed to build MALI following the [standard instructions](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  Remember to include `source load_mali_env.sh` in batch jobs run on compute nodes.
 
 ## Notes for building on Mac OSX
+
+**NOTE: Mac build is a work in progress and not yet functional!**
 There are a few idiosyncrasies of Macs and OSX that require modification of the above directions for Macs.  These instructions worked for a 2022 MacBook Pro with M1 Max chip running Monterey (12.6.3) with a clean bash terminal that had `.bashrc` disabled.  There are other approaches one could take than outlined here (e.g. having spack build compilers), but this appeared to the simplest approach.
 
 ### Install Xcode
