@@ -183,8 +183,10 @@ Once you have edited and sourced your activation script, you can proceed to buil
 
 ## Notes for building on Mac OSX
 
-**NOTE: Mac build is a work in progress and not yet functional!**
-There are a few idiosyncrasies of Macs and OSX that require modification of the above directions for Macs.  These instructions worked for a 2022 MacBook Pro with M1 Max chip running Monterey (12.6.3) with a clean bash terminal that had `.bashrc` disabled.  There are other approaches one could take than outlined here (e.g. having spack build compilers), but this appeared to the simplest approach.
+**NOTE: Mac build is a work in progress and not yet functional! (March 2023)**
+To get spack to compile packages, it was necessary to use homebrew to install compilers and MPI.  After that, there was an issue where Kokkos does not yet support the M1 chip, which causes Trilinos to fail to build.  It is expected that the Kokkos package will support M1 in the coming months.  These instructions will be updated when possible.
+
+There are a few idiosyncrasies of Macs and OSX that require modification of the above directions for Macs.  These instructions partially worked for a 2022 MacBook Pro with M1 Max chip running Monterey (12.6.3) with a clean bash terminal that had `.bashrc` disabled.  There are other approaches one could take than outlined here (e.g. having spack build compilers), but this appeared to the simplest approach.
 
 ### Install Xcode
 See instructions here: https://spack.readthedocs.io/en/latest/getting_started.html#mixed-toolchains
