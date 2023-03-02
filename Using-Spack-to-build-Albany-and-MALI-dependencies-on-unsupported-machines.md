@@ -1,7 +1,5 @@
 On E3SM-supported machines (Cori, Perlmutter, Anvil, Chrysalis, Compy, and Chicoma), MALI dependencies are maintained in the `compass` python package, and instructions for compiling MALI on those machines are described on a [separate page](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  **Running MALI on other machines is not supported, but this page describes instructions and advice for how users of other machines can try to compile and run MALI on their own.**
 
-## Note:
-As of March 2023, these instructions do not work.  It was necessary to install compilers and mpi using homebrew, to get spack operational on the M1 chip.  However, there was also an issue with Kokkos not yet supporting the M1 chip, which prevents Trilinos from compiling.
 
 ## MALI dependencies
 MALI has the following dependencies:
