@@ -27,7 +27,7 @@ The MPAS-Albany Land Ice (MALI) ice sheet model is 3d higher-order ice sheet mod
 ### Setting up or updating COMPASS ###
 Note: Eventually we will do day to day testing using a COMPASS release, but for now we use the head of the COMPASS development branch.  Using a compass release would replace these steps.  See [COMPASS Quick Start for Developers](https://mpas-dev.github.io/compass/latest/developers_guide/quick_start.html#) for details of developing with COMPASS.  For MALI we currently use the option for "only the compass environment", because we use our own pre-compiled dependency libraries for MPAS, but eventually we could use the standard COMPASS env approach that loads or compiles things like PIO for you.
 1. Clone COMPASS if you haven't already: `git clone git@github.com:MPAS-Dev/compass.git`
-2. Update COMPASS repo if you haven't already (from within COMPASS dir): `git fetch --all; git checkout origin/master`  Note: If you are performing development of COMPASS itself, you would obviously check out your branch.  
+2. Update COMPASS repo if you haven't already (from within COMPASS dir): `git fetch --all; git checkout origin/main`  Note: If you are performing development of COMPASS itself, you would obviously check out your branch.  
 3. Create the COMPASS conda environment, if you have not already: `./conda/configure_compass_env.py --conda <conda_path> --env_only`
 4. Load the COMPASS conda environment created in the previous step, if you have not already: `source ./load_dev_compass_<version>.sh`
 
