@@ -26,10 +26,11 @@ The MPAS-Albany Land Ice (MALI) ice sheet model is 3d higher-order ice sheet mod
 ## Testing MALI with COMPASS ##
 ### Setting up or updating COMPASS ###
 Note: Eventually we will do day to day testing using a COMPASS release, but for now we use the head of the COMPASS development branch.  Using a compass release would replace these steps.  See [COMPASS Quick Start for Developers](https://mpas-dev.github.io/compass/latest/developers_guide/quick_start.html#) for details of developing with COMPASS.  For MALI we currently use the option for "only the compass environment", because we use our own pre-compiled dependency libraries for MPAS, but eventually we could use the standard COMPASS env approach that loads or compiles things like PIO for you.
-1. Clone COMPASS if you haven't already: `git clone git@github.com:MPAS-Dev/compass.git`
-2. Update COMPASS repo if you haven't already (from within COMPASS dir): `git fetch --all; git checkout origin/main`  Note: If you are performing development of COMPASS itself, you would obviously check out your branch.  
-3. Create the COMPASS conda environment, if you have not already: `./conda/configure_compass_env.py --conda <conda_path> --env_only`
-4. Load the COMPASS conda environment created in the previous step, if you have not already: `source ./load_dev_compass_<version>.sh`
+1. Install [Mambaforge](https://github.com/conda-forge/miniforge#mambaforge) into your home directory somewhere.  Mambaforge is a convenient installation of both the `conda` and `mamba` tools for package and environment management.  Below, we will assume the path where you installed mambaforge is `$CONDADIR`.
+2. Clone COMPASS if you haven't already: `git clone git@github.com:MPAS-Dev/compass.git`
+3. Update COMPASS repo if you haven't already (from within COMPASS dir): `git fetch --all; git checkout origin/main`  Note: If you are performing development of COMPASS itself, you would obviously check out your branch.  
+4. Create the COMPASS conda environment, if you have not already: `./conda/configure_compass_env.py --conda $CONDADIR --env_only`
+5. Load the COMPASS conda environment created in the previous step, if you have not already: `source ./load_dev_compass_<version>.sh`
 
 ### Establish a COMPASS baseline against which your branch can be compared ###
 Note: Eventually we will have maintained baselines on each machine you could use instead.
