@@ -1,5 +1,8 @@
 On E3SM-supported machines (Cori, Perlmutter, Anvil, Chrysalis, Compy, and Chicoma), MALI dependencies are maintained in the `compass` python package, and instructions for compiling MALI on those machines are described on a [separate page](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  **Running MALI on other machines is not supported, but this page describes instructions and advice for how users of other machines can try to compile and run MALI on their own.**
 
+## Conda environment
+
+The instructions that follow assume you have created a [compass conda environment](https://github.com/MALI-Dev/E3SM/wiki/MALI-Development-Overview#setting-up-or-updating-compass), where you have Mambaforge installed in `$CONDADIR` (e.g. `export CONDADIR=${HOME}/mambaforge`) and the compass environment is in `$CONDAENV` (e.g. `export CONDAENV=dev_compass_1.2.0-alpha.4`).
 
 ## MALI dependencies
 MALI has the following dependencies:
@@ -171,7 +174,6 @@ export USE_PIO2=true
 export HDF5_USE_FILE_LOCKING=FALSE
 export HDF5_USE_FILE_LOCKING=FALSE
 ```
-We assume you have created a [compass conda environment](https://github.com/MALI-Dev/E3SM/wiki/MALI-Development-Overview#setting-up-or-updating-compass), where you have Miniconda or Mambaforge installed in `$CONDADIR` and the compass environment is in `$CONDAENV`.
 
 The variables `$SPACKDIR` and `$SPACKENV` are the same as used in `build.sh` above.
 
