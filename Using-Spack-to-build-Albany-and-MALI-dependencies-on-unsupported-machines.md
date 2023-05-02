@@ -4,6 +4,8 @@ On E3SM-supported machines (Cori, Perlmutter, Anvil, Chrysalis, Compy, and Chico
 
 The instructions that follow assume you have created a [compass conda environment](https://github.com/MALI-Dev/E3SM/wiki/MALI-Development-Overview#setting-up-or-updating-compass), where you have Mambaforge installed in `$CONDADIR` (e.g. `export CONDADIR=${HOME}/mambaforge`) and the compass environment is in `$CONDAENV` (e.g. `export CONDAENV=dev_compass_1.2.0-alpha.4`).
 
+When using a MALI executable that is not compiled using a compass build environment, as being done here, your compass environment should be created with the `--env_only` flag as described at: https://mpas-dev.github.io/compass/latest/developers_guide/quick_start.html#creating-updating-only-the-compass-environment
+
 ## MALI dependencies
 MALI has the following dependencies:
 * [Albany](https://github.com/sandialabs/Albany): Albany is a multiphysics code that includes a thermomechanically-coupled 3d first-order ice-flow velocity solver.   Generally speaking, MALI requires Albany velocity solver.  (It is possible to run with MALI without Albany with a shallow-ice approximation velocity solver, but this is primarily used for testing and is not scientifically supported.)  
@@ -182,6 +184,13 @@ If you added system modules in the `build.sh`, you will probably also want to lo
 Note that `MPAS_EXTERNAL_LIBS` is a list of libraries and paths for the Albany installation and its own dependencies (e.g. Trilinos).  This environment variable should be set to the contents of the file `export_albany.in` that is generated in Albany's installation directory.  It may also be necessary to add `-lmpi_cxx` and either `-lstdc++` (for most machines) or `-lc++` (for OSX) to the list.
 
 Once you have edited and sourced your activation script, you can proceed to build MALI following the [standard instructions](https://github.com/MALI-Dev/E3SM/wiki/Compiling-MALI).  Remember to include `source load_mali_env.sh` in batch jobs run on compute nodes.
+
+## Using your compiled MALI with the compass testing system
+
+When you are preparing to set up a test case, you will want to source the environment script for your spack MALI build environment set up in the previous step.  Note that the script above loads a compass environment (e.g. `load_dev_compass_*.sh`) in addition to the spack environment.
+
+Then when you set up test cases with `compass setup` or `compass suite`, include the path to your MALI executable with the `-p` argument as described at: https://mpas-dev.github.io/compass/latest/developers_guide/command_line.html#compass-setup
+
 
 ## Notes for building on Mac OSX
 
