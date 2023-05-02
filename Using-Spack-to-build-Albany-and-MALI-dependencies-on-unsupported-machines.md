@@ -191,6 +191,34 @@ When you are preparing to set up a test case, you will want to source the enviro
 
 Then when you set up test cases with `compass setup` or `compass suite`, include the path to your MALI executable with the `-p` argument as described at: https://mpas-dev.github.io/compass/latest/developers_guide/command_line.html#compass-setup
 
+On unsupported machines, you will also need to specify a custom compass `cfg` file describing features about the machine using the `-f` argument.  Those features are defined in compass for supported machines, but the defaults may not work correctly for other machines.
+
+```
+# This file contains some common config options you might want to set
+
+# The paths section describes paths to databases and shared compass environments
+[paths]
+
+# A root directory where MPAS standalone data can be found
+database_root = /a/path/where/you/want/reusable/datasets/to/be/stored/mpas_standalonedata
+#  The database_root directory can point to a location where you would like to download data for MALI,
+#  MPAS-Seaice and MPAS-Ocean. This data is downloaded only once and cached for the next time you call
+#  compass setup or compass suite
+
+# The parallel section describes options related to running tests in parallel
+[parallel]
+
+# parallel system of execution: slurm or single_node
+system = slurm
+
+# whether to use mpirun or srun to run the model
+parallel_executable = mpirun
+# this could include arguments like "-host localhost" if needed
+
+# cores per node on the machine
+# detected automatically by default, but could be overridden
+# cores_per_node = 1
+```
 
 ## Notes for building on Mac OSX
 
