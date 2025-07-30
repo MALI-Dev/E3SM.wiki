@@ -32,10 +32,10 @@ spack:
   - gcc
   - openmpi
   - hdf5
-  - netcdf-c
+  - netcdf-c+parallel-netcdf
   - netcdf-fortran
-  - parallel-netcdf
-  - scorpio@1.3.2+pnetcdf~timing+internal-timing~tools+malloc
+  - parallel-netcdf+cxx+fortran
+  - e3sm-scorpio@1.8.1+mpi~timing+internal-timing+tools+malloc
   - albany@develop+mpas
 
   concretizer:
